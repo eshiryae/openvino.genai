@@ -385,6 +385,10 @@ void finalize_audio_window(const GenerationContext& ctx,
                                                      feature_extractor.nb_max_frames,
                                                      ctx.time_precision,
                                                      window_time_offset);
+        ov::genai::utils::filter_non_segment_metrics(ctx.perf_metrics.raw_metrics,
+                                          ctx.perf_metrics.whisper_raw_metrics,
+                                          state.output_tokens.size(),
+                                          extracted.segment_ranges);
         state.segments.insert(state.segments.end(), extracted.segments.begin(), extracted.segments.end());
         state.output_tokens.insert(state.output_tokens.end(),
                                    extracted.non_timestamp_tokens.begin(),
